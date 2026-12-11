@@ -90,6 +90,54 @@ details summary{font-weight:700;cursor:pointer;color:var(--bronze-deep)}
 details p{margin-top:8px;color:#c6cdd9;font-size:15px}
 footer.site{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 34px;background:#12161f;text-align:center;color:var(--muted);font-size:13.5px}
 footer.site a{color:var(--bronze)}
+
+/* ===== v2 版式统一（2026-12-11）：对齐 gxccz 工具页样板 ===== */
+header.site .wrap{display:flex;align-items:center;gap:18px;height:56px;justify-content:flex-start}
+.logo{margin-right:auto}
+.nav-back{padding-right:18px;border-right:1px solid var(--line);color:var(--muted);font-size:14px;text-decoration:none;white-space:nowrap;transition:color .18s}
+.nav-back:hover{color:var(--ink)}
+.hero{position:relative;padding:64px 0 44px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-140px;transform:translateX(-50%);width:820px;height:520px;background:radial-gradient(closest-side,rgba(240,180,41,.16),transparent 72%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(28px,3.4vw,40px)}
+.hero-stats{display:flex;justify-content:center;gap:0;margin:30px auto 26px;max-width:640px;border-top:1px solid var(--line);padding-top:22px}
+.hero-stats>div{flex:1;padding:0 20px;border-left:1px solid var(--line)}
+.hero-stats>div:first-child{border-left:0}
+.hero-stats b{display:block;font-size:24px;line-height:1.3;color:var(--bronze-deep);font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+.hero-stats span{font-size:13px;color:var(--muted)}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:26px}
+.sec-head>div{min-width:0}
+.sec-head h2{margin:10px 0 0}
+.sec-head .lead{margin:0;text-align:right;font-size:14.5px;line-height:1.8;text-wrap:pretty}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);border:1px solid rgba(240,180,41,.32);background:rgba(240,180,41,.1);padding:3px 10px;border-radius:999px}
+.price-grid{align-items:stretch}
+.price-card{display:flex;flex-direction:column;justify-content:center}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.faq-grid details{margin-bottom:0}
+.final{padding:0 0 64px;border-top:0}
+.final-card{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(240,180,41,.12),rgba(240,180,41,.02) 62%,transparent);border:1px solid rgba(240,180,41,.3);border-radius:16px;padding:30px 32px}
+.final-card h3{font-size:20px;color:var(--bronze-deep);font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;margin-bottom:6px}
+.final-card p{font-size:14px;color:var(--muted)}
+footer.site{text-align:left}
+.foot-line{line-height:2;color:var(--muted)}
+.foot-line a{color:var(--bronze);text-decoration:none}
+.foot-line.muted{color:#7d8799}
+.foot-line.muted a{color:var(--bronze)}
+@media(max-width:900px){
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-head .lead{text-align:left}
+  .faq-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hero::before{width:520px;height:420px}
+  header.site nav a:not(.cta){display:none}
+  .nav-back{padding-right:12px;font-size:13px}
+  .hero{padding:40px 0 30px}
+  .hero-stats{flex-wrap:wrap;gap:14px 0;max-width:none}
+  .hero-stats>div{flex:1 1 30%;padding:0 12px}
+  .final-card{padding:24px 20px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"老钱币纸币拍照估价","url":"https://coin-value.pages.dev/","description":"按版别、品相、存世量为已退出流通的钱币、纸币提供信息估价，报真实成交区间并注明参考来源。","offers":[{"@type":"Offer","name":"单件估价","price":"9.9","priceCurrency":"CNY"},{"@type":"Offer","name":"3件打包估价","price":"19.9","priceCurrency":"CNY"}]}
@@ -113,6 +161,7 @@ gtag('config', 'G-8V0PH2T0E3');
 </head>
 <body>
 <header class="site"><div class="wrap">
+  <a class="nav-back" href="https://gxccz.com/">← 返回工具导航</a>
   <a class="logo" href="/">🪙 钱币<span>估价</span></a>
   <nav>
     <a href="#how">怎么估</a><a href="#sample">示例</a><a href="#price">价格</a><a href="#faq">问答</a>
@@ -126,12 +175,19 @@ gtag('config', 'G-8V0PH2T0E3');
     <h1>你家的老钱币<br>到底值多少钱？</h1>
     <p class="sub">拍照发来，给你报<b>真实成交区间</b><br>不看虚高的挂牌价</p>
     <p class="points">报区间<i>·</i>注来源<i>·</i>不收购<i>·</i>不忽悠<i>·</i>24 小时出结果</p>
+    <div class="hero-stats">
+      <div><b>24h</b><span>照片齐了出结果</span></div>
+      <div><b>¥9.9</b><span>单件起</span></div>
+      <div><b>3 件</b><span>打包 ¥19.9</span></div>
+    </div>
     <a class="btn" href="#apply">拍照估一件 →</a>
   </div>
 
   <section class="block" id="how">
-    <h2>我们怎么估</h2>
-    <p class="lead">钱币的价格就看三件事，三件都对着你的照片逐项判读：</p>
+    <div class="sec-head">
+      <div><span class="kicker">HOW</span><h2>我们怎么估</h2></div>
+      <p class="lead">钱币的价格就看三件事，三件都对着你的照片逐项判读。</p>
+    </div>
     <div class="grid3">
       <div class="card factor"><div class="ico">🔍</div><h3>版别</h3><p>同一年份、同一面值，版别不同价格能差几十倍。冠号、水印、字体、暗记，一个个对。</p></div>
       <div class="card factor"><div class="ico">✨</div><h3>品相</h3><p>全新未流通和流通旧票不是一回事。折痕、污渍、修补、边角，按市场通行的品相档位折算。</p></div>
@@ -139,17 +195,19 @@ gtag('config', 'G-8V0PH2T0E3');
     </div>
     <div class="card">
       <ul class="rules">
-        <li><b>只报区间，不报单点价</b>——钱币是市场价，报一个"准数"才是骗你。</li>
-        <li><b>注明参考来源</b>——每个估价都写清参考了哪类成交行情（拍卖成交、市场回收价、评级盒行情）。</li>
-        <li><b>值多少报多少</b>——一两块的就报一两块，不炒作预期、不劝你花钱送评。</li>
-        <li><b>查的是实际成交</b>——挂牌价谁都能乱写，我们只认真正卖出去的价格。</li>
+        <li><b>只报区间，不报单点价</b>。钱币是市场价，给一个准数才是骗人。</li>
+        <li><b>注明参考来源</b>。每个估价都写清参考的是哪类行情：拍卖成交、市场回收价还是评级盒行情。</li>
+        <li><b>值多少报多少</b>。一两块的就报一两块，不抬预期、不劝你花钱送评。</li>
+        <li><b>查的是实际成交</b>。挂牌价谁都能乱写，我们只认真正卖出去的价格。</li>
       </ul>
     </div>
   </section>
 
   <section class="block" id="sample">
-    <h2>示例报告：1980 年 2 角纸币值多少钱？</h2>
-    <p class="lead">下面是一份真实规格的估价示例，让你先看清我们交付的是什么：</p>
+    <div class="sec-head">
+      <div><span class="kicker">SAMPLE</span><h2>示例报告：1980 年 2 角纸币值多少钱？</h2></div>
+      <p class="lead">一份真实规格的估价示例，先看清交付的是什么。</p>
+    </div>
     <div class="card sample">
       <span class="tag">示例</span>
       <h3>估价报告</h3>
@@ -166,8 +224,10 @@ gtag('config', 'G-8V0PH2T0E3');
   </section>
 
   <section class="block" id="price">
-    <h2>价格</h2>
-    <p class="lead">先发照片确认能估，再付款，不让你白花钱。交付内容：成交区间＋估价依据＋参考来源，24 小时内发出。</p>
+    <div class="sec-head">
+      <div><span class="kicker">PRICE</span><h2>价格</h2></div>
+      <p class="lead">先发照片确认能估，再付款，不让你白花钱。</p>
+    </div>
     <div class="price-grid">
       <div class="card price-card">
         <h3>单件估价</h3>
@@ -184,8 +244,10 @@ gtag('config', 'G-8V0PH2T0E3');
   </section>
 
   <section class="block" id="guides">
-    <h2>估价指南</h2>
-    <p class="lead">先看懂再估价：版别、品相、存世量怎么影响价格，一次说清。</p>
+    <div class="sec-head">
+      <div><span class="kicker">GUIDES</span><h2>估价指南</h2></div>
+      <p class="lead">先看懂再估价：版别、品相、存世量怎么影响价格，一次说清。</p>
+    </div>
     <div class="card">
       <h3 style="font-size:18px;color:var(--bronze-deep);margin-bottom:6px"><a href="/guides/xuantong-sannian-daqing-yinbi-zhi-duoshao-qian" style="color:var(--bronze-deep);text-decoration:none">宣统三年大清银币值多少钱？曲须龙流通版与长须龙、反龙样币区间一次看清</a></h3>
       <p style="color:var(--muted);font-size:15px">流通版曲须龙壹圆约 1300 元（金投网/指股网 2026 年 11 月参考价口径，另有回收表报通货 4000–5500 元，口径有分歧）；长须龙、反龙样币拍卖成交百万级。先看龙纹版式，再报区间，不报死价。</p>
@@ -237,8 +299,10 @@ gtag('config', 'G-8V0PH2T0E3');
   </section>
 
   <section class="block" id="apply">
-    <h2>提交估价</h2>
-    <p class="lead">留个联系方式，我们联系你发照片——照片在聊天里发即可，不用注册、不用下载任何东西。</p>
+    <div class="sec-head">
+      <div><span class="kicker">APPLY</span><h2>提交估价</h2></div>
+      <p class="lead">留个联系方式，我们联系你发照片，不用注册、不用下载。</p>
+    </div>
     <form class="apply" id="applyForm" novalidate>
       <label for="f-contact">联系方式 <span class="req">*</span> <span class="opt">微信号或手机号，方便我们联系你发照片</span></label>
       <input type="text" id="f-contact" placeholder="如：微信号 abc123，或手机号 138…" autocomplete="off">
@@ -272,20 +336,32 @@ gtag('config', 'G-8V0PH2T0E3');
   </section>
 
   <section class="block" id="faq">
-    <h2>常见问题</h2>
+    <div class="sec-head">
+      <div><span class="kicker">FAQ</span><h2>常见问题</h2></div>
+      <p class="lead">没答到的，发邮件给客服，工作日 24 小时内回。</p>
+    </div>
+    <div class="faq-grid">
     <details><summary>多久出结果？</summary><p>照片收齐后 24 小时内出结果：成交区间＋依据＋来源，一次说清。</p></details>
     <details><summary>照片要怎么拍？</summary><p>正面、反面各一张；纸币再加一张冠号特写。自然光下拍、不反光、不遮挡，手机拍就行。银元、铜钱最好把边齿/穿口也拍进去。</p></details>
     <details><summary>估不准怎么办？</summary><p>版别存疑的我们会如实标注"存疑"，并给出保守区间，绝不硬编一个数。照片实在看不清的，会请你补拍，补拍不清就不收费。</p></details>
     <details><summary>能帮我卖吗？值钱的话去哪卖？</summary><p>我们不收购、不撮合交易。但估价时会附一句处置建议：自留、送评级，还是去正规钱币市场/拍卖渠道出手更合适，避免你被低价忽悠收走。</p></details>
     <details><summary>我爸妈留下一盒，我也不知道里面有什么？</summary><p>这种情况最常见。先拍全家福发来，我们先帮你把明显值钱的挑出来，再按 3 件打包慢慢估，不用一件件花钱。</p></details>
+    </div>
   </section>
 </main>
 
+<section class="final"><div class="wrap"><div class="final-card">
+  <div>
+    <h3>先发照片，确认能估再付款</h3>
+    <p>24 小时内出结果：成交区间＋估价依据＋参考来源。照片看不清会请你补拍，补拍不清不收费。</p>
+  </div>
+  <a class="btn" href="#apply">拍照估一件 →</a>
+</div></div></section>
+
 <footer class="site"><div class="wrap">
-  © 2026 钱币估价 · 只做信息估价，不收购、不撮合交易<br>
-  估价为市场参考区间，请以实际成交为准<br>
-  友情链接：<a href="https://www.wenyiju.cc">问易居</a><br>
-  © 2026 gxccz.com · 站长QQ：65363885 · 联系邮箱 <a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a> · <a href="https://gxccz.com/privacy/">隐私与条款</a>
+  <div class="foot-line">钱币估价 · 版别 × 品相 × 存世量，报真实成交区间 · 工具化交付 · <a href="https://gxccz.com/">← 返回工具导航</a></div>
+  <div class="foot-line muted">客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（估价争议、退款请发邮件） · <a href="https://gxccz.com/privacy/">隐私与条款</a></div>
+  <div class="foot-line muted" style="margin-top:8px;font-size:12.5px">© 2026 gxccz.com · 只做信息估价，不收购、不撮合交易；估价为市场参考区间，请以实际成交为准 · 友情链接：<a href="https://www.wenyiju.cc">问易居</a></div>
 </div></footer>
 
 <script>
